@@ -1,34 +1,47 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FileQR 编码器</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#12221f;color:#effaf4;font:16px system-ui}main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
-h1{margin:.6rem 0;font-size:clamp(2rem,6vw,3rem)}p{color:#bed5cd}form,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1rem 0}
-label{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}button,select,input,a{font:inherit}button,a{padding:.6rem .9rem;border:0;border-radius:.5rem}
-a{color:#9decbd}.primary{background:#9decbd;color:#12221f;font-weight:650}input[type=number]{width:6rem}#stage{background:white;display:grid;place-items:center}
-[hidden]{display:none!important}img{display:block;width:min(100%,84dvh);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}
-#stage:fullscreen{width:100%;height:100%}#stage:fullscreen img{width:min(100vw,100dvh)}
-</style>
+<meta name="theme-color" content="#f7f7fc">
+<link rel="stylesheet" href="./app.css">
+<title>FileQR Studio · 编码</title>
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FileQR Studio</a>
+<nav aria-label="工具切换"><a href="./encoder.html" aria-current="page">编码</a><a href="./" >接收</a></nav>
+</div></header>
 <main>
-<a href="./">打开接收端</a>
-<h1>FileQR 编码器</h1>
-<p>在浏览器里把文件转成二维码。最多 10 MiB。</p>
+<header class="intro"><h1>生成文件二维码</h1><p>在浏览器本地编码文件，支持黑白 QR 和四种彩色模式。</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="settings-title">
+<h2 id="settings-title">文件和编码设置</h2>
 <form id="settings">
-<label>文件 <input id="file" type="file" required></label>
-<label>编码模式 <select id="mode"><option value="0">黑白 QR</option><option value="1">JAB Code 4 色</option><option value="2">JAB Code 8 色</option><option value="3">HCC2D 4 色</option><option value="4">HCC2D 8 色</option></select></label>
-<label>每帧字节 <input id="chunk" type="number" min="128" max="2295" value="2295" required></label>
-<label><input id="compress" type="checkbox" checked> 自动压缩</label>
+<label class="field file-box">选择文件<input id="file" type="file" required><span class="hint">最多 10 MiB</span></label>
+<div class="settings-row">
+<label class="field">编码模式<select id="mode"><option value="0">黑白 QR</option><option value="1">JAB Code 4 色</option><option value="2">JAB Code 8 色</option><option value="3">HCC2D 4 色</option><option value="4">HCC2D 8 色</option></select></label>
+<label class="field">每帧字节<input id="chunk" type="number" min="128" max="2295" value="2295" required></label>
+</div>
+<label class="check"><input id="compress" type="checkbox" checked> 自动压缩</label>
 <button id="generate" class="primary">生成二维码</button>
+<p class="hint">用本网页接收时，请选择黑白 QR。</p>
 </form>
-<p id="status" role="status">选择文件后生成二维码。</p>
-<section id="stage" hidden><img id="code" alt="当前二维码"></section>
+</section>
+<section class="panel" aria-labelledby="preview-title">
+<h2 id="preview-title">二维码预览</h2>
+<div class="preview">
+<div id="stage" hidden><img id="code" alt="当前二维码"></div>
+<div class="placeholder"><span class="qr-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p>生成后在这里显示二维码</p></div>
+</div>
+<p id="status" role="status"></p>
 <div id="controls" class="controls" hidden>
-<button id="previous">上一帧</button><button id="play">播放</button><button id="next">下一帧</button>
+<button id="previous">上一帧</button><button id="play" class="primary">播放</button><button id="next">下一帧</button>
 <label>帧率 <input id="fps" type="number" min="1" max="30" value="4"></label>
-<button id="fullscreen">全屏</button><a id="save" download>下载当前 PNG</a>
+<button id="fullscreen">全屏</button><a id="save" class="button" download>下载当前 PNG</a>
+</div>
+</section>
 </div>
 </main>
 <script type="module" src="./encoder.mjs"></script>
-</html>
+</body></html>

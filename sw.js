@@ -1,6 +1,6 @@
-const cacheName = 'fileqr-web-v2';
-const assets = ['./', './index.html', './receiver.mjs', './protocol.mjs', './jsQR.js', './encoder.html', './encoder.mjs', './encoder-worker.mjs', './fileqr-web.js'];
-self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets))));
+const cacheName = 'fileqr-web-v3';
+const assets = ['./', './app.css', './index.html', './receiver.mjs', './protocol.mjs', './jsQR.js', './encoder.html', './encoder.mjs', './encoder-worker.mjs', './fileqr-web.js'];
+self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !assets.some(asset => new URL(asset, self.registration.scope).href === event.request.url)) return;
