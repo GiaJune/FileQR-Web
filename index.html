@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12221f">
+<title>FileQR 接收器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12221f;color:#effaf4;font:16px system-ui}
+main{max-width:42rem;margin:auto;padding:clamp(1rem,5vw,3rem)}h1{font-size:clamp(2rem,6vw,3rem);margin:0}
+p{line-height:1.6;color:#bed5cd}.surface{margin:1.5rem 0;background:#091612;border:1px solid #38534a;border-radius:1rem;overflow:hidden}
+video{width:100%;max-height:55dvh;display:block}video[hidden]{display:none}
+#status{margin:0;padding:1rem;overflow-wrap:anywhere}progress{width:100%;accent-color:#9decbd}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+button,label,a{font:inherit;background:#284039;color:#effaf4;padding:.75rem 1rem;border:0;border-radius:.5rem;text-decoration:none;cursor:pointer}
+#start,a{background:#9decbd;color:#12221f;font-weight:650}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label:focus-within{outline:2px solid white}
+</style>
+<main>
+<p><a href="./encoder.html">打开编码器</a></p><h1>FileQR 接收器</h1>
+<p>扫描或导入 FileQR Studio 生成的黑白二维码。文件在浏览器中还原。</p>
+<section class="surface"><video id="video" playsinline muted hidden></video><p id="status" role="status">等待二维码</p></section>
+<progress id="progress" aria-label="接收进度" value="0" max="1"></progress>
+<div class="controls">
+<button id="start">打开摄像头</button><button id="stop" disabled>关闭摄像头</button>
+<label>导入图片<input id="images" type="file" accept="image/*" multiple></label>
+<button id="reset">重新接收</button><a id="download" hidden>下载文件</a>
+</div>
+</main>
+<script src="./jsQR.js"></script>
+<script type="module" src="./receiver.mjs"></script>
+</html>
