@@ -1,4 +1,4 @@
-const cacheName = 'fileqr-web-v3';
+const cacheName = 'fileqr-web-v4';
 const assets = ['./', './app.css', './index.html', './receiver.mjs', './protocol.mjs', './jsQR.js', './encoder.html', './encoder.mjs', './encoder-worker.mjs', './fileqr-web.js'];
 self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));

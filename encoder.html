@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f7fc">
+<meta name="theme-color" content="#f4f6fa">
 <link rel="stylesheet" href="./app.css">
 <title>FileQR Studio · 编码</title>
 </head>
@@ -17,8 +17,9 @@
 <div class="layout">
 <section class="panel" aria-labelledby="settings-title">
 <h2 id="settings-title">文件和编码设置</h2>
+<div class="panel-body">
 <form id="settings">
-<label class="field file-box">选择文件<input id="file" type="file" required><span class="hint">最多 10 MiB</span></label>
+<label class="field file-box"><span class="file-action">选择文件</span><input id="file" class="visually-hidden" type="file"><span id="file-name" class="hint">未选择文件 · 最多 10 MiB</span></label>
 <div class="settings-row">
 <label class="field">编码模式<select id="mode"><option value="0">黑白 QR</option><option value="1">JAB Code 4 色</option><option value="2">JAB Code 8 色</option><option value="3">HCC2D 4 色</option><option value="4">HCC2D 8 色</option></select></label>
 <label class="field">每帧字节<input id="chunk" type="number" min="128" max="2295" value="2295" required></label>
@@ -27,9 +28,11 @@
 <button id="generate" class="primary">生成二维码</button>
 <p class="hint">用本网页接收时，请选择黑白 QR。</p>
 </form>
+</div>
 </section>
 <section class="panel" aria-labelledby="preview-title">
 <h2 id="preview-title">二维码预览</h2>
+<div class="panel-body">
 <div class="preview">
 <div id="stage" hidden><img id="code" alt="当前二维码"></div>
 <div class="placeholder"><span class="qr-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p>生成后在这里显示二维码</p></div>
@@ -39,6 +42,7 @@
 <button id="previous">上一帧</button><button id="play" class="primary">播放</button><button id="next">下一帧</button>
 <label>帧率 <input id="fps" type="number" min="1" max="30" value="4"></label>
 <button id="fullscreen">全屏</button><a id="save" class="button" download>下载当前 PNG</a>
+</div>
 </div>
 </section>
 </div>

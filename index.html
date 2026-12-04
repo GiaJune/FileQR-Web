@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f7fc">
+<meta name="theme-color" content="#f4f6fa">
 <link rel="stylesheet" href="./app.css">
 <title>FileQR Studio · 接收</title>
 </head>
@@ -17,15 +17,18 @@
 <div class="layout">
 <section class="panel" aria-labelledby="receive-title">
 <h2 id="receive-title">接收方式</h2>
+<div class="panel-body">
 <div class="fields">
 <button id="start" class="primary">打开摄像头</button>
 <label class="button">导入图片<input id="images" class="visually-hidden" type="file" accept="image/*" multiple></label>
 <p class="hint">多帧可以一起导入，也可以对准发送端的循环播放画面。</p>
 </div>
 <div class="controls"><button id="stop" disabled>关闭摄像头</button><button id="reset">重新接收</button></div>
+</div>
 </section>
 <section class="panel" aria-labelledby="scanner-title">
 <h2 id="scanner-title">扫描与进度</h2>
+<div class="panel-body">
 <div class="preview">
 <video id="video" playsinline muted hidden></video>
 <div class="placeholder"><span class="qr-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p>打开摄像头或导入二维码图片</p></div>
@@ -33,6 +36,7 @@
 <p id="status" role="status">等待二维码</p>
 <progress id="progress" aria-label="接收进度" value="0" max="1"></progress>
 <div class="controls"><a id="download" class="button primary" hidden>下载文件</a></div>
+</div>
 </section>
 </div>
 </main>

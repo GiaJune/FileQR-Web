@@ -79,7 +79,7 @@ $('settings').onsubmit = async event => {
   event.preventDefault();
   if (busy) return;
   const file = $('file').files[0];
-  if (!file) return;
+  if (!file) return setStatus('请先选择文件');
   if (file.size > 10 * 1024 * 1024) return setStatus('文件超过 10 MiB 上限');
   stop();
   busy = true;
@@ -100,6 +100,9 @@ $('settings').onsubmit = async event => {
     busy = false;
     $('generate').disabled = false;
   }
+};
+$('file').onchange = () => {
+  $('file-name').textContent = $('file').files[0]?.name ?? '未选择文件 · 最多 10 MiB';
 };
 window.addEventListener('pagehide', stop);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
