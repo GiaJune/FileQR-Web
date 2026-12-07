@@ -2,9 +2,9 @@
 
 FileQR Web 可以在浏览器里把文件编码成一张或多张二维码，再用另一台设备扫码还原。文件在浏览器本地处理。
 
-- **发送文件** → [打开在线编码器](https://jiajun-lyu.github.io/FileQR-Web/encoder.html)
-- **接收文件** → [打开在线接收器](https://jiajun-lyu.github.io/FileQR-Web/)
-- **本机运行** → [下载已编译的网页包](https://github.com/jiajun-LYU/FileQR-Web/releases/tag/v0.2.1)
+- **发送文件** → [打开在线编码器](https://giajune.github.io/FileQR-Web/encoder.html)
+- **接收文件** → [打开在线接收器](https://giajune.github.io/FileQR-Web/)
+- **本机运行** → [下载已编译的网页包](https://github.com/GiaJune/FileQR-Web/releases/tag/v0.2.2)
 
 ## 电脑发送，手机接收
 
@@ -27,7 +27,7 @@ FileQR Web 可以在浏览器里把文件编码成一张或多张二维码，再
 
 ## 下载后在本机使用
 
-从 [Release v0.2.1](https://github.com/jiajun-LYU/FileQR-Web/releases/tag/v0.2.1) 下载 `FileQR-Studio-Web-WASM.zip`。解压后，在包含 `web/` 的目录打开终端。需要 Python 3，无需编译网页。
+从 [Release v0.2.2](https://github.com/GiaJune/FileQR-Web/releases/tag/v0.2.2) 下载 `FileQR-Web-v0.2.2-WASM.zip`。解压后，在包含 `web/` 的目录打开终端。需要 Python 3，无需编译网页。
 
 **Windows**
 
