@@ -376,6 +376,20 @@ function jsQR(data, width, height, providedOptions) {
     }
     return result;
 }
+/* FileQR: expose QR geometry and BCH/Reed–Solomon helpers for HCC2D. */
+jsQR.colorTools = {
+    locate: function(data, width, height) {
+        var image = binarizer_1.binarize(data, width, height, false).binarized;
+        return (locator_1.locate(image) || []).map(function(location) {
+            var extracted = extractor_1.extract(image, location);
+            return {dimension: location.dimension, map: extracted.mappingFunction, format: decoder_1.colorTools.format(extracted.matrix)};
+        });
+    },
+    version: decoder_1.colorTools.version,
+    reserved: decoder_1.colorTools.reserved,
+    mask: decoder_1.colorTools.mask,
+    repair: decoder_1.colorTools.repair,
+};
 jsQR.default = jsQR;
 exports.default = jsQR;
 
@@ -813,6 +827,13 @@ function decode(matrix) {
     }
     return decodeMatrix(matrix);
 }
+exports.colorTools = {
+    version: function(dimension) { return version_1.VERSIONS[(dimension - 17) / 4 - 1]; },
+    format: readFormatInformation,
+    reserved: buildFunctionPatternMask,
+    mask: function(index, x, y) { return DATA_MASKS[index]({x: x, y: y}); },
+    repair: reedsolomon_1.decode,
+};
 exports.decode = decode;
 
 
